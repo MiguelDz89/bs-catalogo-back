@@ -15,21 +15,25 @@ import java.util.List;
 @Setter
 @Table(name = "product_catalog_visibility", schema = "BELLASDB")
 public class ProductCatalogVisibilityEntity extends AuditableEntity  {
+
+
     @Id
     @Column(name="product_catalog_id")
     private Long productCatalogId;
 
-    @OneToOne(fetch=FetchType.LAZY)
+    @OneToOne(fetch=FetchType.LAZY, optional = false)
     @MapsId
     @JoinColumn(name="product_catalog_id")
     private ProductCatalogEntity productCatalog;
 
-    @Column(nullable=false)
+    @Column(name="visible", nullable=false)
     private Boolean visible;
 
-    @Column(nullable=false)
-    private Integer displayOrder; // para ordenar en listados
+    @Column(name="display_order", nullable=false)
+    private Integer displayOrder;// para ordenar en listados
 
-    @Column(nullable=false)
-    private Boolean showStock; // si el stock se mostrará al cliente
+    @Column(name="show_stock", nullable=false)
+    private Boolean showStock;// si el stock se mostrará al cliente
+
 }
+

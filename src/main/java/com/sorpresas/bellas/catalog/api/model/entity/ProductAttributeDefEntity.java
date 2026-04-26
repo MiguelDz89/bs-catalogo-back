@@ -29,4 +29,7 @@ public class ProductAttributeDefEntity extends AuditableEntity  {
 
     @Column(nullable=false)
     private Boolean filterable; // si se puede filtrar
+
+    @Column(name="is_active", nullable=false)
+    private Boolean isActive;
 }

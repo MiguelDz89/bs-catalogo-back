@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface ProductImageRepository extends JpaRepository<com.sorpresas.bellas.catalog.api.models.entity.ProductImageEntity, Long> {
+public interface ProductImageRepository extends JpaRepository<com.sorpresas.bellas.catalog.api.model.entity.ProductImageEntity, Long> {
 
 
     @Query("""
@@ -17,7 +17,7 @@ public interface ProductImageRepository extends JpaRepository<com.sorpresas.bell
     where (img.productVariant is not null and img.productVariant.id in :variantIds)
     or (img.productCatalog is not null and img.productCatalog.id in :productIds)
     """)
-    List<com.sorpresas.bellas.catalog.api.models.entity.ProductImageEntity> findByVariantIdsOrProductIds(
+    List<com.sorpresas.bellas.catalog.api.model.entity.ProductImageEntity> findByVariantIdsOrProductIds(
             @Param("variantIds") List<Long> variantIds,
             @Param("productIds") List<Long> productIds
     );

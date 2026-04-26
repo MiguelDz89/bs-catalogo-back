@@ -1,13 +1,10 @@
 package com.sorpresas.bellas.catalog.api.model.entity;
 
 
-import com.sorpresas.bellas.catalog.api.model.entity.AuditableEntity;
-import com.sorpresas.bellas.catalog.api.model.entity.ProductCatalogEntity;
-import com.sorpresas.bellas.catalog.api.model.entity.ProductVariantEntity;
+
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.OffsetDateTime;
 
 @Entity
 @Builder
@@ -41,9 +38,11 @@ public class ProductImageEntity extends AuditableEntity {
     @Column(name = "alt_text", length = 200)
     private String altText;
 
+    @Builder.Default
     @Column(name = "display_order", nullable = false)
     private Integer displayOrder = 0;
 
+    @Builder.Default
     @Column(name = "is_primary", nullable = false)
     private Boolean isPrimary = false;
 }
